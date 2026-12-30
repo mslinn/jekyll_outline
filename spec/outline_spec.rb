@@ -127,6 +127,16 @@ RSpec.describe(JekyllSupport) do
     expect(outline.sections[1].children.count).to eq(4)
   end
 
+  { 'h2' => 'h2', 'div' => 'h3' }.each do |requested, expected|
+    it "renders #{expected} when the requested head_tag is #{requested}" do
+      options = described_class::OutlineOptions.new(head_tag: requested, pattern: ['title'])
+      section = described_class::Section.new(options, [0, 'Title'])
+      section.add_child(outline.sections.first.children.first)
+
+      expect(section.to_s).to start_with(%(<#{expected} class='post_title clear' id="title_0">Title</#{expected}>))
+    end
+  end
+
   it 'verifies html for first section' do
     actual = outline.sections[0].to_s
     expect(expected_section1).to match_ignoring_whitespace(actual)
