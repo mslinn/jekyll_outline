@@ -26,6 +26,7 @@ module JekyllSupport
                 @helper.parameter_specified?('fields')&.split ||
                 ['title']
       sort_by = @helper.parameter_specified?('sort_by_title') ? :title : :order
+      head_tag = @helper.parameter_specified?('head_tag')
       collection_name = @helper.remaining_markup
       raise OutlineError, 'collection_name was not specified' unless collection_name
 
@@ -33,6 +34,7 @@ module JekyllSupport
         attribution:        @attribution,
         collection_name:    collection_name,
         enable_attribution: @attribution,
+        head_tag:           head_tag,
         pattern:            pattern,
         sort_by:            sort_by
       )

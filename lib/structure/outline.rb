@@ -5,15 +5,18 @@ module JekyllSupport
   # @param attribution sets the attribution message
   # @param enable_attribution causes the attribution message to be displayed if truthy
   # @param collection_name Name of the Jekyll collection the outline is organizing
+  # @param head_tag HTML heading tag used for section titles; defaults to h3
   # @param pattern String containing keyswords and literals; interpreted and displayed when an APage is rendered as a topic entry
   # @param sort_by Either has value :order or :title
   class OutlineOptions
+    attr_reader :head_tag
     attr_accessor :attribution, :enable_attribution, :collection_name, :logger, :pattern, :sort_by
 
     def initialize(
       collection_name: '_posts',
       attribution: '',
       enable_attribution: false,
+      head_tag: 'h3',
       logger: PluginMetaLogger.instance.new_logger(self, PluginMetaLogger.instance.config),
       pattern: '<b> title </b> &ndash; <i> description </i>',
       sort_by: :order
@@ -21,6 +24,7 @@ module JekyllSupport
       @attribution = attribution
       @enable_attribution = enable_attribution
       @collection_name = collection_name
+      @head_tag = %w[h1 h2 h3 h4 h5 h6].include?(head_tag) ? head_tag : 'h3'
       @logger = logger
       @pattern = pattern
       @sort_by = sort_by
