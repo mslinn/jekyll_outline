@@ -185,6 +185,10 @@ exclude_from_outline: true
 Note that Jekyll requires all documents in a collection to have a value for `order` in their front matter.
 This value is ignored by `outline_tag` if `exclude_from_outline` has a truthy value.
 
+Use `head_tag` to choose the heading level for section titles, for example
+`{% outline head_tag="h2" stuff %}`. The default is `h3`. Supported values are
+`h1` through `h6`; other values fall back to `h3`.
+
 The following examples are taken from [`demo/index.html`](demo/index.html).
 
 Sort by the `order` field:

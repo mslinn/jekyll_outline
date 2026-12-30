@@ -28,7 +28,7 @@ module JekyllSupport
                .join("\n      ")
 
       <<~END_SECTION
-        <h3 class='post_title clear' id="title_#{@order}">#{@title}</h3>
+        <#{@outline_options.head_tag} class='post_title clear' id="title_#{@order}">#{@title}</#{@outline_options.head_tag}>
           <div id='posts_wrapper_#{@order}' class='clearfix'>
             <div id="posts_#{@order}" class='posts'>
               #{apages}
